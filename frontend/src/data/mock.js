@@ -6,8 +6,8 @@ export const companyInfo = {
   heroTitle: "Transforming Digital Futures",
   heroSubtitle: "Delivering secure, scalable, and future-ready solutions for governments, enterprises, and global organizations.",
   yearsExperience: "20+",
-  email: "info@ancarta.com",
-  phone: "+1 (555) 123-4567",
+  email: "info@ancarta.co.in",
+  phone: "+91 8755910457",
   address: "Technology Park, Innovation Hub"
 };
 

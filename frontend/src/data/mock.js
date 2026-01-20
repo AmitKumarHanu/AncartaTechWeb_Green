@@ -8,7 +8,7 @@ export const companyInfo = {
   yearsExperience: "20+",
   email: "info@ancarta.co.in",
   phone: "+91 8755910457",
-  address: "Technology Park, Innovation Hub"
+  address: "Lucknow, Uttar Pradesh"
 };
 
 export const services = [

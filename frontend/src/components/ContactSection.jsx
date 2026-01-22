@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, ArrowRight, Linkedin, Twitter } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Linkedin, Twitter } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
@@ -23,12 +23,47 @@ const ContactSection = () => {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    toast.success('Message sent successfully! We will get back to you soon.');
-    setFormData({ name: '', email: '', company: '', message: '' });
-    setIsSubmitting(false);
+    try {
+      // For production: Send to PHP endpoint on Hostinger
+      // Update this URL after deployment to your actual domain
+      const API_URL = window.location.hostname === 'localhost' 
+        ? '/api/contact.php'  // Local testing
+        : '/api/contact.php'; // Production (same path)
+      
+      const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+      
+      const result = await response.json();
+      
+      if (result.success) {
+        toast.success(result.message || 'Message sent successfully! We will get back to you soon.');
+        setFormData({ name: '', email: '', company: '', message: '' });
+      } else {
+        toast.error(result.message || 'Failed to send message. Please try again.');
+      }
+    } catch (error) {
+      console.error('Contact form error:', error);
+      // Fallback: Open email client if API fails
+      const mailtoLink = `mailto:${companyInfo.email}?subject=Website Inquiry from ${formData.name}&body=Name: ${formData.name}%0D%0AEmail: ${formData.email}%0D%0ACompany: ${formData.company}%0D%0A%0D%0AMessage:%0D%0A${formData.message}`;
+      
+      toast.error(
+        'Could not send automatically. Click to open email client.',
+        {
+          action: {
+            label: 'Open Email',
+            onClick: () => window.open(mailtoLink, '_blank')
+          },
+          duration: 10000
+        }
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -57,29 +92,35 @@ const ContactSection = () => {
 
             {/* Contact Details */}
             <div className="space-y-6 mb-10">
-              <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-xl bg-cyan-500/10 flex items-center justify-center">
+              <a 
+                href={`mailto:${companyInfo.email}`}
+                className="flex items-center gap-4 group hover:bg-slate-800/50 p-3 rounded-xl transition-colors"
+              >
+                <div className="w-14 h-14 rounded-xl bg-cyan-500/10 flex items-center justify-center group-hover:bg-cyan-500/20 transition-colors">
                   <Mail className="w-6 h-6 text-cyan-400" />
                 </div>
                 <div>
                   <div className="text-sm text-slate-500 uppercase tracking-wider">Email</div>
-                  <a href={`mailto:${companyInfo.email}`} className="text-white hover:text-cyan-400 transition-colors">
+                  <span className="text-white group-hover:text-cyan-400 transition-colors">
                     {companyInfo.email}
-                  </a>
+                  </span>
                 </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-xl bg-cyan-500/10 flex items-center justify-center">
+              </a>
+              <a 
+                href={`tel:${companyInfo.phone}`}
+                className="flex items-center gap-4 group hover:bg-slate-800/50 p-3 rounded-xl transition-colors"
+              >
+                <div className="w-14 h-14 rounded-xl bg-cyan-500/10 flex items-center justify-center group-hover:bg-cyan-500/20 transition-colors">
                   <Phone className="w-6 h-6 text-cyan-400" />
                 </div>
                 <div>
                   <div className="text-sm text-slate-500 uppercase tracking-wider">Phone</div>
-                  <a href={`tel:${companyInfo.phone}`} className="text-white hover:text-cyan-400 transition-colors">
+                  <span className="text-white group-hover:text-cyan-400 transition-colors">
                     {companyInfo.phone}
-                  </a>
+                  </span>
                 </div>
-              </div>
-              <div className="flex items-center gap-4">
+              </a>
+              <div className="flex items-center gap-4 p-3">
                 <div className="w-14 h-14 rounded-xl bg-cyan-500/10 flex items-center justify-center">
                   <MapPin className="w-6 h-6 text-cyan-400" />
                 </div>
@@ -118,7 +159,9 @@ const ContactSection = () => {
               
               <div className="space-y-5">
                 <div>
-                  <label className="block text-sm font-medium text-slate-400 mb-2">Full Name</label>
+                  <label className="block text-sm font-medium text-slate-400 mb-2">
+                    Full Name <span className="text-red-400">*</span>
+                  </label>
                   <Input
                     type="text"
                     name="name"
@@ -130,7 +173,9 @@ const ContactSection = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-400 mb-2">Email Address</label>
+                  <label className="block text-sm font-medium text-slate-400 mb-2">
+                    Email Address <span className="text-red-400">*</span>
+                  </label>
                   <Input
                     type="email"
                     name="email"
@@ -153,7 +198,9 @@ const ContactSection = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-400 mb-2">Message</label>
+                  <label className="block text-sm font-medium text-slate-400 mb-2">
+                    Message <span className="text-red-400">*</span>
+                  </label>
                   <Textarea
                     name="message"
                     value={formData.message}
@@ -182,6 +229,14 @@ const ContactSection = () => {
                   )}
                 </Button>
               </div>
+
+              {/* Direct Email Note */}
+              <p className="mt-4 text-center text-sm text-slate-500">
+                Or email us directly at{' '}
+                <a href={`mailto:${companyInfo.email}`} className="text-cyan-400 hover:underline">
+                  {companyInfo.email}
+                </a>
+              </p>
             </form>
           </div>
         </div>

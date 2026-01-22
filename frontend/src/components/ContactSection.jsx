@@ -1,33 +1,15 @@
-import React, { useState, useRef } from 'react';
-import { Mail, Phone, MapPin, Send, Linkedin, Twitter, CheckCircle, AlertCircle } from 'lucide-react';
+import React, { useState } from 'react';
+import { Mail, Phone, MapPin, Send, Linkedin, Twitter, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { companyInfo } from '../data/mock';
 import { toast } from 'sonner';
-import emailjs from '@emailjs/browser';
-
-// ============================================
-// EMAILJS CONFIGURATION
-// ============================================
-// To set up EmailJS:
-// 1. Go to https://www.emailjs.com/ and create free account
-// 2. Add Email Service (Gmail, Outlook, or Custom SMTP)
-// 3. Create Email Template with these variables: {{from_name}}, {{from_email}}, {{company}}, {{message}}
-// 4. Get your Service ID, Template ID, and Public Key
-// 5. Replace the values below:
-
-const EMAILJS_CONFIG = {
-  SERVICE_ID: 'YOUR_SERVICE_ID',      // e.g., 'service_abc123'
-  TEMPLATE_ID: 'YOUR_TEMPLATE_ID',    // e.g., 'template_xyz789'
-  PUBLIC_KEY: 'YOUR_PUBLIC_KEY',      // e.g., 'AbCdEfGhIjKlMnOp'
-};
 
 const ContactSection = () => {
-  const formRef = useRef();
   const [formData, setFormData] = useState({
-    from_name: '',
-    from_email: '',
+    name: '',
+    email: '',
     company: '',
     message: ''
   });
@@ -37,52 +19,60 @@ const ContactSection = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  // Send Message Button Click Handler
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Check if EmailJS is configured
-    if (EMAILJS_CONFIG.SERVICE_ID === 'YOUR_SERVICE_ID') {
-      // Fallback to mailto if EmailJS not configured
-      const mailtoLink = `mailto:${companyInfo.email}?subject=Website Inquiry from ${formData.from_name}&body=Name: ${formData.from_name}%0D%0AEmail: ${formData.from_email}%0D%0ACompany: ${formData.company}%0D%0A%0D%0AMessage:%0D%0A${formData.message}`;
-      window.location.href = mailtoLink;
-      toast.info('Opening your email client...', {
-        description: 'EmailJS not configured. Using default email client.',
-      });
-      setIsSubmitting(false);
-      return;
-    }
-
     try {
-      // Send email using EmailJS
-      const result = await emailjs.sendForm(
-        EMAILJS_CONFIG.SERVICE_ID,
-        EMAILJS_CONFIG.TEMPLATE_ID,
-        formRef.current,
-        EMAILJS_CONFIG.PUBLIC_KEY
-      );
+      // API endpoint - PHP script on Hostinger
+      const API_URL = '/api/contact.php';
+      
+      const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          company: formData.company,
+          message: formData.message
+        }),
+      });
 
-      if (result.status === 200) {
-        toast.success('Message sent successfully!', {
+      const result = await response.json();
+
+      if (result.success) {
+        // Success - Show toast and clear form
+        toast.success('Message Sent Successfully!', {
           description: 'We will get back to you within 24 hours.',
-          icon: <CheckCircle className="w-5 h-5 text-green-500" />,
+          icon: <CheckCircle className="w-5 h-5 text-emerald-500" />,
+          duration: 5000,
         });
-        setFormData({ from_name: '', from_email: '', company: '', message: '' });
+        
+        // Clear form
+        setFormData({ name: '', email: '', company: '', message: '' });
+      } else {
+        // API returned error
+        throw new Error(result.message || 'Failed to send message');
       }
+      
     } catch (error) {
-      console.error('EmailJS Error:', error);
+      console.error('Contact form error:', error);
       
-      // Fallback to mailto
-      const mailtoLink = `mailto:${companyInfo.email}?subject=Website Inquiry from ${formData.from_name}&body=Name: ${formData.from_name}%0D%0AEmail: ${formData.from_email}%0D%0ACompany: ${formData.company}%0D%0A%0D%0AMessage:%0D%0A${formData.message}`;
-      
-      toast.error('Could not send automatically', {
-        description: 'Click below to open your email client.',
+      // Show error toast with mailto fallback
+      toast.error('Could not send message', {
+        description: 'Please try again or email us directly.',
         icon: <AlertCircle className="w-5 h-5 text-red-500" />,
         action: {
-          label: 'Open Email',
-          onClick: () => window.open(mailtoLink, '_self')
+          label: 'Email Directly',
+          onClick: () => {
+            const mailtoLink = `mailto:${companyInfo.email}?subject=Website Inquiry from ${formData.name}&body=Name: ${formData.name}%0D%0AEmail: ${formData.email}%0D%0ACompany: ${formData.company}%0D%0A%0D%0AMessage:%0D%0A${formData.message}`;
+            window.location.href = mailtoLink;
+          }
         },
-        duration: 10000
+        duration: 10000,
       });
     } finally {
       setIsSubmitting(false);
@@ -158,12 +148,14 @@ const ContactSection = () => {
             <div className="flex gap-4">
               <a
                 href="#"
+                aria-label="LinkedIn"
                 className="w-12 h-12 rounded-xl bg-slate-800 hover:bg-cyan-500/20 flex items-center justify-center text-slate-400 hover:text-cyan-400 transition-all duration-300"
               >
                 <Linkedin size={20} />
               </a>
               <a
                 href="#"
+                aria-label="Twitter"
                 className="w-12 h-12 rounded-xl bg-slate-800 hover:bg-cyan-500/20 flex items-center justify-center text-slate-400 hover:text-cyan-400 transition-all duration-300"
               >
                 <Twitter size={20} />
@@ -175,14 +167,10 @@ const ContactSection = () => {
           <div className="relative">
             <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/20 to-teal-500/20 rounded-3xl blur-xl" />
             <form
-              ref={formRef}
               onSubmit={handleSubmit}
               className="relative p-8 lg:p-10 rounded-3xl bg-slate-800/50 border border-slate-700/50 backdrop-blur-sm"
             >
               <h3 className="text-2xl font-bold text-white mb-6">Send us a Message</h3>
-              
-              {/* Hidden field for recipient email (used in EmailJS template) */}
-              <input type="hidden" name="to_email" value={companyInfo.email} />
               
               <div className="space-y-5">
                 <div>
@@ -191,11 +179,11 @@ const ContactSection = () => {
                   </label>
                   <Input
                     type="text"
-                    name="from_name"
-                    value={formData.from_name}
+                    name="name"
+                    value={formData.name}
                     onChange={handleChange}
                     required
-                    placeholder="John Doe"
+                    placeholder="Enter your name"
                     className="bg-slate-900/50 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-cyan-500/20"
                   />
                 </div>
@@ -205,22 +193,24 @@ const ContactSection = () => {
                   </label>
                   <Input
                     type="email"
-                    name="from_email"
-                    value={formData.from_email}
+                    name="email"
+                    value={formData.email}
                     onChange={handleChange}
                     required
-                    placeholder="john@company.com"
+                    placeholder="Enter your email"
                     className="bg-slate-900/50 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-cyan-500/20"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-slate-400 mb-2">Company</label>
+                  <label className="block text-sm font-medium text-slate-400 mb-2">
+                    Company
+                  </label>
                   <Input
                     type="text"
                     name="company"
                     value={formData.company}
                     onChange={handleChange}
-                    placeholder="Your Company Name"
+                    placeholder="Your company name"
                     className="bg-slate-900/50 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-cyan-500/20"
                   />
                 </div>
@@ -234,19 +224,21 @@ const ContactSection = () => {
                     onChange={handleChange}
                     required
                     rows={4}
-                    placeholder="Tell us about your project..."
+                    placeholder="Tell us about your project or inquiry..."
                     className="bg-slate-900/50 border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500 focus:ring-cyan-500/20 resize-none"
                   />
                 </div>
+                
+                {/* Send Message Button */}
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 text-white font-semibold py-6 rounded-xl shadow-lg shadow-cyan-500/30 hover:shadow-cyan-500/50 transition-all duration-300 disabled:opacity-70"
+                  className="w-full bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 text-white font-semibold py-6 rounded-xl shadow-lg shadow-cyan-500/30 hover:shadow-cyan-500/50 transition-all duration-300 disabled:opacity-70 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
                     <span className="flex items-center justify-center gap-2">
-                      <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                      Sending...
+                      <Loader2 className="w-5 h-5 animate-spin" />
+                      Sending Message...
                     </span>
                   ) : (
                     <span className="flex items-center justify-center gap-2">
@@ -260,7 +252,10 @@ const ContactSection = () => {
               {/* Direct Email Note */}
               <p className="mt-4 text-center text-sm text-slate-500">
                 Or email us directly at{' '}
-                <a href={`mailto:${companyInfo.email}`} className="text-cyan-400 hover:underline">
+                <a 
+                  href={`mailto:${companyInfo.email}`} 
+                  className="text-cyan-400 hover:text-cyan-300 hover:underline transition-colors"
+                >
                   {companyInfo.email}
                 </a>
               </p>

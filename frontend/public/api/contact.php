@@ -37,7 +37,7 @@ $config = [
     'smtp_port'     => 465,
     'smtp_secure'   => 'ssl',
     'smtp_email'    => 'info@ancarta.co.in',
-    'smtp_password' => 'YOUR_EMAIL_PASSWORD_HERE',  // <-- CHANGE THIS
+    'smtp_password' => 'Info@2567374',
     'company_name'  => 'ANCARTA TECHNOLOGIES'
 ];
 

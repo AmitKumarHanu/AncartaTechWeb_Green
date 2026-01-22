@@ -1,15 +1,33 @@
-import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, Linkedin, Twitter } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import { Mail, Phone, MapPin, Send, Linkedin, Twitter, CheckCircle, AlertCircle } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { companyInfo } from '../data/mock';
 import { toast } from 'sonner';
+import emailjs from '@emailjs/browser';
+
+// ============================================
+// EMAILJS CONFIGURATION
+// ============================================
+// To set up EmailJS:
+// 1. Go to https://www.emailjs.com/ and create free account
+// 2. Add Email Service (Gmail, Outlook, or Custom SMTP)
+// 3. Create Email Template with these variables: {{from_name}}, {{from_email}}, {{company}}, {{message}}
+// 4. Get your Service ID, Template ID, and Public Key
+// 5. Replace the values below:
+
+const EMAILJS_CONFIG = {
+  SERVICE_ID: 'YOUR_SERVICE_ID',      // e.g., 'service_abc123'
+  TEMPLATE_ID: 'YOUR_TEMPLATE_ID',    // e.g., 'template_xyz789'
+  PUBLIC_KEY: 'YOUR_PUBLIC_KEY',      // e.g., 'AbCdEfGhIjKlMnOp'
+};
 
 const ContactSection = () => {
+  const formRef = useRef();
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
+    from_name: '',
+    from_email: '',
     company: '',
     message: ''
   });
@@ -22,45 +40,50 @@ const ContactSection = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    try {
-      // For production: Send to PHP endpoint on Hostinger
-      // Update this URL after deployment to your actual domain
-      const API_URL = window.location.hostname === 'localhost' 
-        ? '/api/contact.php'  // Local testing
-        : '/api/contact.php'; // Production (same path)
-      
-      const response = await fetch(API_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
+
+    // Check if EmailJS is configured
+    if (EMAILJS_CONFIG.SERVICE_ID === 'YOUR_SERVICE_ID') {
+      // Fallback to mailto if EmailJS not configured
+      const mailtoLink = `mailto:${companyInfo.email}?subject=Website Inquiry from ${formData.from_name}&body=Name: ${formData.from_name}%0D%0AEmail: ${formData.from_email}%0D%0ACompany: ${formData.company}%0D%0A%0D%0AMessage:%0D%0A${formData.message}`;
+      window.location.href = mailtoLink;
+      toast.info('Opening your email client...', {
+        description: 'EmailJS not configured. Using default email client.',
       });
-      
-      const result = await response.json();
-      
-      if (result.success) {
-        toast.success(result.message || 'Message sent successfully! We will get back to you soon.');
-        setFormData({ name: '', email: '', company: '', message: '' });
-      } else {
-        toast.error(result.message || 'Failed to send message. Please try again.');
+      setIsSubmitting(false);
+      return;
+    }
+
+    try {
+      // Send email using EmailJS
+      const result = await emailjs.sendForm(
+        EMAILJS_CONFIG.SERVICE_ID,
+        EMAILJS_CONFIG.TEMPLATE_ID,
+        formRef.current,
+        EMAILJS_CONFIG.PUBLIC_KEY
+      );
+
+      if (result.status === 200) {
+        toast.success('Message sent successfully!', {
+          description: 'We will get back to you within 24 hours.',
+          icon: <CheckCircle className="w-5 h-5 text-green-500" />,
+        });
+        setFormData({ from_name: '', from_email: '', company: '', message: '' });
       }
     } catch (error) {
-      console.error('Contact form error:', error);
-      // Fallback: Open email client if API fails
-      const mailtoLink = `mailto:${companyInfo.email}?subject=Website Inquiry from ${formData.name}&body=Name: ${formData.name}%0D%0AEmail: ${formData.email}%0D%0ACompany: ${formData.company}%0D%0A%0D%0AMessage:%0D%0A${formData.message}`;
+      console.error('EmailJS Error:', error);
       
-      toast.error(
-        'Could not send automatically. Click to open email client.',
-        {
-          action: {
-            label: 'Open Email',
-            onClick: () => window.open(mailtoLink, '_blank')
-          },
-          duration: 10000
-        }
-      );
+      // Fallback to mailto
+      const mailtoLink = `mailto:${companyInfo.email}?subject=Website Inquiry from ${formData.from_name}&body=Name: ${formData.from_name}%0D%0AEmail: ${formData.from_email}%0D%0ACompany: ${formData.company}%0D%0A%0D%0AMessage:%0D%0A${formData.message}`;
+      
+      toast.error('Could not send automatically', {
+        description: 'Click below to open your email client.',
+        icon: <AlertCircle className="w-5 h-5 text-red-500" />,
+        action: {
+          label: 'Open Email',
+          onClick: () => window.open(mailtoLink, '_self')
+        },
+        duration: 10000
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -152,10 +175,14 @@ const ContactSection = () => {
           <div className="relative">
             <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/20 to-teal-500/20 rounded-3xl blur-xl" />
             <form
+              ref={formRef}
               onSubmit={handleSubmit}
               className="relative p-8 lg:p-10 rounded-3xl bg-slate-800/50 border border-slate-700/50 backdrop-blur-sm"
             >
               <h3 className="text-2xl font-bold text-white mb-6">Send us a Message</h3>
+              
+              {/* Hidden field for recipient email (used in EmailJS template) */}
+              <input type="hidden" name="to_email" value={companyInfo.email} />
               
               <div className="space-y-5">
                 <div>
@@ -164,8 +191,8 @@ const ContactSection = () => {
                   </label>
                   <Input
                     type="text"
-                    name="name"
-                    value={formData.name}
+                    name="from_name"
+                    value={formData.from_name}
                     onChange={handleChange}
                     required
                     placeholder="John Doe"
@@ -178,8 +205,8 @@ const ContactSection = () => {
                   </label>
                   <Input
                     type="email"
-                    name="email"
-                    value={formData.email}
+                    name="from_email"
+                    value={formData.from_email}
                     onChange={handleChange}
                     required
                     placeholder="john@company.com"

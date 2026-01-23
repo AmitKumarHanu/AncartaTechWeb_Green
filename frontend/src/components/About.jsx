@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2, ArrowRight, Users, Award, Globe } from 'lucide-react';
+import { CheckCircle2, ArrowRight, Users, Award, Globe, Code2 } from 'lucide-react';
 import { Button } from './ui/button';
 import { companyInfo, expertise, images } from '../data/mock';
 
@@ -13,32 +13,34 @@ const About = () => {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Image Side */}
           <div className="relative">
+            {/* Main Image - Team Collaboration */}
             <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-blue-500/10">
               <img
                 src={images.team}
-                alt="Professional Team"
+                alt="Software Consulting Team"
                 className="w-full h-[500px] object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-900/30 to-transparent" />
             </div>
             
+            {/* Secondary Image - Developers */}
+            <div className="absolute -bottom-8 -right-8 w-48 h-48 rounded-2xl overflow-hidden shadow-xl border-4 border-white">
+              <img
+                src={images.developers}
+                alt="Professional Developers"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            
             {/* Stats Card */}
-            <div className="absolute -bottom-8 -right-8 bg-white rounded-2xl p-6 shadow-xl shadow-blue-500/10 border border-slate-100">
-              <div className="grid grid-cols-3 gap-6">
-                <div className="text-center">
-                  <Users className="w-6 h-6 text-blue-600 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-slate-900 font-display">50+</div>
-                  <div className="text-xs text-slate-500">Experts</div>
+            <div className="absolute -bottom-4 -left-4 bg-white rounded-2xl p-5 shadow-xl shadow-blue-500/10 border border-slate-100">
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
+                  <Code2 className="w-7 h-7 text-white" />
                 </div>
-                <div className="text-center border-x border-slate-100">
-                  <Award className="w-6 h-6 text-cyan-600 mx-auto mb-2" />
+                <div>
                   <div className="text-2xl font-bold text-slate-900 font-display">20+</div>
-                  <div className="text-xs text-slate-500">Years</div>
-                </div>
-                <div className="text-center">
-                  <Globe className="w-6 h-6 text-blue-600 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-slate-900 font-display">15+</div>
-                  <div className="text-xs text-slate-500">Countries</div>
+                  <div className="text-sm text-slate-500">Years Experience</div>
                 </div>
               </div>
             </div>
@@ -54,18 +56,18 @@ const About = () => {
             </div>
             
             <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 mb-6 font-display leading-tight">
-              Pioneering Digital
-              <span className="block gradient-text">Transformation</span>
+              Your Trusted
+              <span className="block gradient-text">Software Partner</span>
             </h2>
             
             <p className="text-lg text-slate-600 mb-6 leading-relaxed">
-              ANCARTA TECHNOLOGIES is a technology-driven software and digital transformation company. 
-              We specialize in digital governance platforms, cloud-native systems, and enterprise modernization.
+              ANCARTA TECHNOLOGIES is a leading software consulting company delivering enterprise-grade solutions. 
+              We specialize in digital transformation, custom software development, and cloud-native systems.
             </p>
             
             <p className="text-slate-500 mb-8 leading-relaxed">
-              Founded with a vision to enable paperless, transparent, and citizen-centric digital ecosystems, 
-              we have deep expertise in executing mission-critical government and public-sector programs.
+              With over two decades of experience, we've helped governments and enterprises worldwide 
+              build secure, scalable, and innovative technology solutions that drive real business results.
             </p>
 
             {/* Expertise List */}
@@ -78,6 +80,25 @@ const About = () => {
                   <span className="text-slate-700 group-hover:text-slate-900 transition-colors">{item}</span>
                 </div>
               ))}
+            </div>
+
+            {/* Stats Row */}
+            <div className="grid grid-cols-3 gap-6 mb-8 p-6 bg-white rounded-2xl border border-slate-100 shadow-sm">
+              <div className="text-center">
+                <Users className="w-6 h-6 text-blue-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-slate-900 font-display">50+</div>
+                <div className="text-xs text-slate-500">Experts</div>
+              </div>
+              <div className="text-center border-x border-slate-100">
+                <Award className="w-6 h-6 text-cyan-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-slate-900 font-display">50+</div>
+                <div className="text-xs text-slate-500">Projects</div>
+              </div>
+              <div className="text-center">
+                <Globe className="w-6 h-6 text-blue-600 mx-auto mb-2" />
+                <div className="text-2xl font-bold text-slate-900 font-display">15+</div>
+                <div className="text-xs text-slate-500">Countries</div>
+              </div>
             </div>
 
             <Button

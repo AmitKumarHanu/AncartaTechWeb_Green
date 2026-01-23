@@ -1,4 +1,4 @@
-// ANCARTA TECHNOLOGIES - Website Data
+// ANCARTA TECHNOLOGIES - Website Data (Light Theme)
 
 export const companyInfo = {
   name: "ANCARTA",
@@ -22,7 +22,7 @@ export const services = [
     subtitle: "e-Governance Solutions",
     description: "National Identity & Permit Management, Immigration Platforms, Citizen Portals, Paperless Approval Systems, and Secure Data Exchange.",
     icon: "Landmark",
-    color: "from-amber-500 to-orange-600"
+    color: "from-blue-500 to-cyan-500"
   },
   {
     id: 2,
@@ -30,7 +30,7 @@ export const services = [
     subtitle: "Custom Enterprise Solutions",
     description: "Enterprise Web & Mobile Apps, .NET Core / Microservices, API-First Platforms, and Legacy System Modernization.",
     icon: "Code",
-    color: "from-violet-500 to-purple-600"
+    color: "from-cyan-500 to-teal-500"
   },
   {
     id: 3,
@@ -38,7 +38,7 @@ export const services = [
     subtitle: "Infrastructure Excellence",
     description: "AWS, Azure, GCP Architecture, CI/CD Automation, Docker & Kubernetes, Infrastructure as Code with Terraform.",
     icon: "Cloud",
-    color: "from-sky-500 to-blue-600"
+    color: "from-blue-600 to-indigo-600"
   },
   {
     id: 4,
@@ -46,7 +46,7 @@ export const services = [
     subtitle: "Compliance & Protection",
     description: "Secure-by-Design Architecture, Identity & Access Management, Audit Readiness, and Data Protection Governance.",
     icon: "ShieldCheck",
-    color: "from-emerald-500 to-teal-600"
+    color: "from-slate-700 to-slate-900"
   },
   {
     id: 5,
@@ -54,7 +54,7 @@ export const services = [
     subtitle: "Enterprise Resource Planning",
     description: "ERP Design & Implementation, SAP & Microsoft Dynamics NAV, Process Automation, and MIS Reporting.",
     icon: "Database",
-    color: "from-rose-500 to-pink-600"
+    color: "from-cyan-600 to-blue-600"
   },
   {
     id: 6,
@@ -62,7 +62,7 @@ export const services = [
     subtitle: "Smart Platforms",
     description: "Workflow Intelligence, Predictive Analytics, Operational Optimization, and AI-Powered Automation.",
     icon: "Sparkles",
-    color: "from-indigo-500 to-violet-600"
+    color: "from-indigo-500 to-blue-500"
   }
 ];
 
@@ -95,8 +95,10 @@ export const vision = "To become a trusted global technology partner for governm
 export const mission = "To transform complex processes into simple, digital, and resilient systems using modern technology, strong governance, and engineering excellence.";
 
 export const images = {
-  hero: "https://images.unsplash.com/photo-1485740112426-0c2549fa8c86?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzR8MHwxfHNlYXJjaHwyfHxmdXR1cmlzdGljJTIwdGVjaG5vbG9neXxlbnwwfHx8fDE3NjkxODc5MDl8MA&ixlib=rb-4.1.0&q=85",
-  about: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTF8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBvZmZpY2V8ZW58MHx8fHwxNzY5MTg3OTE2fDA&ixlib=rb-4.1.0&q=85",
-  team: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTF8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBvZmZpY2V8ZW58MHx8fHwxNzY5MTg3OTE2fDA&ixlib=rb-4.1.0&q=85",
-  leadership: "https://images.unsplash.com/39/lIZrwvbeRuuzqOoWJUEn_Photoadday_CSD%20%281%20of%201%29-5.jpg?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwxfHxidXNpbmVzcyUyMGxlYWRlcnNoaXB8ZW58MHx8fHwxNzY5MTg3OTIxfDA&ixlib=rb-4.1.0&q=85"
+  mobileApp: "https://images.unsplash.com/photo-1707836916010-3c4ad261936c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHwyfHxtb2JpbGUlMjBhcHAlMjBtb2NrdXB8ZW58MHx8fHwxNzY5MTg4ODczfDA&ixlib=rb-4.1.0&q=85",
+  mobileApp2: "https://images.unsplash.com/photo-1629697776275-725482b486f7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHwzfHxtb2JpbGUlMjBhcHAlMjBtb2NrdXB8ZW58MHx8fHwxNzY5MTg4ODczfDA&ixlib=rb-4.1.0&q=85",
+  adminDashboard: "https://images.unsplash.com/photo-1653976499575-6aacb2644727?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwxfHxhZG1pbiUyMGRhc2hib2FyZCUyMGxhcHRvcHxlbnwwfHx8fDE3NjkxODg4Nzh8MA&ixlib=rb-4.1.0&q=85",
+  dashboard2: "https://images.pexels.com/photos/577210/pexels-photo-577210.jpeg",
+  team: "https://images.unsplash.com/photo-1752170080635-db168448f85d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjB0ZWFtJTIwb2ZmaWNlfGVufDB8fHx8MTc2OTE4ODg4NHww&ixlib=rb-4.1.0&q=85",
+  abstract: "https://images.unsplash.com/photo-1762339937486-cc0dabb2a2cd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHw0fHxkaWdpdGFsJTIwdGVjaG5vbG9neSUyMGFic3RyYWN0fGVufDB8fHx8MTc2OTE4ODg4OXww&ixlib=rb-4.1.0&q=85"
 };

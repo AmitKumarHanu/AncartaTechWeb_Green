@@ -16,8 +16,8 @@ const Navbar = () => {
   const navLinks = [
     { name: 'About', href: '#about' },
     { name: 'Services', href: '#services' },
+    { name: 'Solutions', href: '#solutions' },
     { name: 'Industries', href: '#industries' },
-    { name: 'Leadership', href: '#leadership' },
     { name: 'Contact', href: '#contact' }
   ];
 
@@ -29,7 +29,7 @@ const Navbar = () => {
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
       isScrolled 
-        ? 'bg-zinc-950/90 backdrop-blur-xl border-b border-zinc-800/50 py-3' 
+        ? 'bg-white/90 backdrop-blur-xl shadow-lg shadow-blue-500/5 py-3' 
         : 'bg-transparent py-5'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -37,14 +37,13 @@ const Navbar = () => {
           {/* Logo */}
           <a href="#" className="flex items-center gap-3 group">
             <div className="relative">
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg shadow-amber-500/25 group-hover:shadow-amber-500/40 transition-shadow">
-                <span className="text-white font-bold text-xl font-display">A</span>
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600 via-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-blue-500/30 group-hover:shadow-blue-500/50 transition-shadow">
+                <span className="text-white font-bold text-2xl font-display">A</span>
               </div>
-              <div className="absolute -inset-1 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 opacity-0 group-hover:opacity-20 blur transition-opacity" />
             </div>
-            <div className="hidden sm:block">
-              <span className="text-white font-bold text-xl font-display tracking-tight">{companyInfo.name}</span>
-              <span className="block text-amber-500 text-[10px] uppercase tracking-[0.2em] font-medium">{companyInfo.tagline}</span>
+            <div>
+              <span className="text-slate-900 font-bold text-xl font-display tracking-tight">{companyInfo.name}</span>
+              <span className="block text-blue-600 text-[10px] uppercase tracking-[0.2em] font-semibold">Technologies</span>
             </div>
           </a>
 
@@ -54,7 +53,7 @@ const Navbar = () => {
               <button
                 key={link.name}
                 onClick={() => scrollTo(link.href)}
-                className="px-4 py-2 text-zinc-400 hover:text-white text-sm font-medium transition-colors rounded-lg hover:bg-white/5"
+                className="px-4 py-2 text-slate-600 hover:text-blue-600 text-sm font-medium transition-colors rounded-lg hover:bg-blue-50"
               >
                 {link.name}
               </button>
@@ -65,7 +64,7 @@ const Navbar = () => {
           <div className="hidden lg:block">
             <Button
               onClick={() => scrollTo('#contact')}
-              className="bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white font-semibold px-6 rounded-xl shadow-lg shadow-amber-500/25 hover:shadow-amber-500/40 transition-all group"
+              className="btn-gradient text-white font-semibold px-6 py-2.5 rounded-xl shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 transition-all group"
             >
               Get Started
               <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -75,7 +74,7 @@ const Navbar = () => {
           {/* Mobile Toggle */}
           <button
             onClick={() => setIsMobileOpen(!isMobileOpen)}
-            className="lg:hidden p-2 text-white hover:bg-white/10 rounded-lg transition-colors"
+            className="lg:hidden p-2 text-slate-900 hover:bg-slate-100 rounded-lg transition-colors"
           >
             {isMobileOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -86,19 +85,19 @@ const Navbar = () => {
       <div className={`lg:hidden transition-all duration-300 overflow-hidden ${
         isMobileOpen ? 'max-h-[400px] opacity-100' : 'max-h-0 opacity-0'
       }`}>
-        <div className="bg-zinc-950/95 backdrop-blur-xl border-t border-zinc-800/50 px-4 py-6 mt-3">
+        <div className="bg-white/95 backdrop-blur-xl border-t border-slate-100 px-4 py-6 mt-3 shadow-xl">
           {navLinks.map((link) => (
             <button
               key={link.name}
               onClick={() => scrollTo(link.href)}
-              className="block w-full text-left px-4 py-3 text-zinc-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
+              className="block w-full text-left px-4 py-3 text-slate-700 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
             >
               {link.name}
             </button>
           ))}
           <Button
             onClick={() => scrollTo('#contact')}
-            className="w-full mt-4 bg-gradient-to-r from-amber-500 to-orange-600 text-white font-semibold rounded-xl"
+            className="w-full mt-4 btn-gradient text-white font-semibold rounded-xl"
           >
             Get Started
           </Button>

@@ -26,12 +26,9 @@ next-env.d.ts
 *.tsbuildinfo
 
 # Production builds
-/build
 dist/
-dist
 
-# Environment files (comprehensive coverage)
-
+# Credentials (but not .env files - needed for deployment)
 *token.json*
 *credentials.json*
 
@@ -77,18 +74,7 @@ agenthub/agents/youtube/db
 .cache/
 
 # Mobile development
-android-sdk/ -e 
-# Environment files
-*.env
-*.env.*
--e 
-# Environment files
-*.env
-*.env.*
--e 
-# Environment files
-*.env
-*.env.*
+android-sdk/
 -e 
 # Environment files
 *.env

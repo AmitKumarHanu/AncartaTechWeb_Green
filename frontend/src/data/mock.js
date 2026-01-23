@@ -95,10 +95,22 @@ export const vision = "To become a trusted global technology partner for governm
 export const mission = "To transform complex processes into simple, digital, and resilient systems using modern technology, strong governance, and engineering excellence.";
 
 export const images = {
-  mobileApp: "https://images.unsplash.com/photo-1707836916010-3c4ad261936c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHwyfHxtb2JpbGUlMjBhcHAlMjBtb2NrdXB8ZW58MHx8fHwxNzY5MTg4ODczfDA&ixlib=rb-4.1.0&q=85",
-  mobileApp2: "https://images.unsplash.com/photo-1629697776275-725482b486f7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHwzfHxtb2JpbGUlMjBhcHAlMjBtb2NrdXB8ZW58MHx8fHwxNzY5MTg4ODczfDA&ixlib=rb-4.1.0&q=85",
-  adminDashboard: "https://images.unsplash.com/photo-1653976499575-6aacb2644727?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NTN8MHwxfHNlYXJjaHwxfHxhZG1pbiUyMGRhc2hib2FyZCUyMGxhcHRvcHxlbnwwfHx8fDE3NjkxODg4Nzh8MA&ixlib=rb-4.1.0&q=85",
-  dashboard2: "https://images.pexels.com/photos/577210/pexels-photo-577210.jpeg",
-  team: "https://images.unsplash.com/photo-1752170080635-db168448f85d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjB0ZWFtJTIwb2ZmaWNlfGVufDB8fHx8MTc2OTE4ODg4NHww&ixlib=rb-4.1.0&q=85",
-  abstract: "https://images.unsplash.com/photo-1762339937486-cc0dabb2a2cd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDJ8MHwxfHNlYXJjaHw0fHxkaWdpdGFsJTIwdGVjaG5vbG9neSUyMGFic3RyYWN0fGVufDB8fHx8MTc2OTE4ODg4OXww&ixlib=rb-4.1.0&q=85"
+  // Software Consulting - Professional developer at work
+  hero: "https://images.unsplash.com/photo-1580894894513-541e068a3e2b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwxfHxzb2Z0d2FyZSUyMGNvbnN1bHRpbmd8ZW58MHx8fHwxNzY5MTkwODExfDA&ixlib=rb-4.1.0&q=85",
+  // Dual monitor coding setup
+  coding: "https://images.unsplash.com/photo-1656680632373-e2aec264296b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwyfHxzb2Z0d2FyZSUyMGNvbnN1bHRpbmd8ZW58MHx8fHwxNzY5MTkwODExfDA&ixlib=rb-4.1.0&q=85",
+  // Professional consultant with laptop
+  consultant: "https://images.unsplash.com/photo-1657727534685-36b09f84e193?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwzfHxzb2Z0d2FyZSUyMGNvbnN1bHRpbmd8ZW58MHx8fHwxNzY5MTkwODExfDA&ixlib=rb-4.1.0&q=85",
+  // Team meeting collaboration
+  team: "https://images.pexels.com/photos/5439481/pexels-photo-5439481.jpeg",
+  // Professional developers working
+  developers: "https://images.pexels.com/photos/1181396/pexels-photo-1181396.jpeg",
+  // Mobile app development
+  mobileApp: "https://images.unsplash.com/photo-1633250391894-397930e3f5f2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDZ8MHwxfHNlYXJjaHwxfHxtb2JpbGUlMjBhcHAlMjBkZXZlbG9wbWVudHxlbnwwfHx8fDE3NjkxNzYwMDZ8MA&ixlib=rb-4.1.0&q=85",
+  // Developer with mobile app
+  mobileApp2: "https://images.unsplash.com/photo-1595675024853-0f3ec9098ac7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDZ8MHwxfHNlYXJjaHw0fHxtb2JpbGUlMjBhcHAlMjBkZXZlbG9wbWVudHxlbnwwfHx8fDE3NjkxNzYwMDZ8MA&ixlib=rb-4.1.0&q=85",
+  // Code on screen - technical expertise
+  code: "https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg",
+  // Admin dashboard placeholder
+  adminDashboard: "https://images.pexels.com/photos/577210/pexels-photo-577210.jpeg"
 };

@@ -2,30 +2,28 @@ import React from "react";
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Toaster } from "./components/ui/sonner";
-import Header from "./components/Header";
-import HeroSection from "./components/HeroSection";
-import AboutSection from "./components/AboutSection";
-import ServicesSection from "./components/ServicesSection";
-import StrengthsSection from "./components/StrengthsSection";
-import IndustriesSection from "./components/IndustriesSection";
-import LeadershipSection from "./components/LeadershipSection";
-import VisionMissionSection from "./components/VisionMissionSection";
-import ContactSection from "./components/ContactSection";
+
+// Components
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Services from "./components/Services";
+import Industries from "./components/Industries";
+import Leadership from "./components/Leadership";
+import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
-const Home = () => {
+const HomePage = () => {
   return (
-    <div className="min-h-screen bg-slate-900">
-      <Header />
+    <div className="min-h-screen bg-zinc-950">
+      <Navbar />
       <main>
-        <HeroSection />
-        <AboutSection />
-        <ServicesSection />
-        <StrengthsSection />
-        <IndustriesSection />
-        <LeadershipSection />
-        <VisionMissionSection />
-        <ContactSection />
+        <Hero />
+        <About />
+        <Services />
+        <Industries />
+        <Leadership />
+        <Contact />
       </main>
       <Footer />
     </div>
@@ -36,9 +34,9 @@ function App() {
   return (
     <div className="App">
       <BrowserRouter>
-        <Toaster position="top-right" richColors />
+        <Toaster position="top-right" richColors theme="dark" />
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<HomePage />} />
         </Routes>
       </BrowserRouter>
     </div>

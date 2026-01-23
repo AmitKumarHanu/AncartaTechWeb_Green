@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2, ArrowRight, Users, Award, Globe, Code2 } from 'lucide-react';
+import { CheckCircle2, ArrowRight, Users, Award, Globe, Code2, BarChart3 } from 'lucide-react';
 import { Button } from './ui/button';
 import { companyInfo, expertise, images } from '../data/mock';
 
@@ -11,23 +11,23 @@ const About = () => {
       
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Image Side */}
+          {/* Image Side - Business Data Analysis */}
           <div className="relative">
-            {/* Main Image - Team Collaboration */}
+            {/* Main Image - Data Analysis Dashboard */}
             <div className="relative rounded-3xl overflow-hidden shadow-2xl shadow-blue-500/10">
               <img
                 src={images.team}
-                alt="Software Consulting Team"
+                alt="Business Data Analysis Dashboard"
                 className="w-full h-[500px] object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/30 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/20 to-transparent" />
             </div>
             
-            {/* Secondary Image - Developers */}
-            <div className="absolute -bottom-8 -right-8 w-48 h-48 rounded-2xl overflow-hidden shadow-xl border-4 border-white">
+            {/* Secondary Image - Analytics Graphs */}
+            <div className="absolute -bottom-8 -right-8 w-52 h-40 rounded-2xl overflow-hidden shadow-xl border-4 border-white">
               <img
-                src={images.developers}
-                alt="Professional Developers"
+                src={images.dataAnalysis}
+                alt="Analytics Graphs"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -36,11 +36,11 @@ const About = () => {
             <div className="absolute -bottom-4 -left-4 bg-white rounded-2xl p-5 shadow-xl shadow-blue-500/10 border border-slate-100">
               <div className="flex items-center gap-4">
                 <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center">
-                  <Code2 className="w-7 h-7 text-white" />
+                  <BarChart3 className="w-7 h-7 text-white" />
                 </div>
                 <div>
-                  <div className="text-2xl font-bold text-slate-900 font-display">20+</div>
-                  <div className="text-sm text-slate-500">Years Experience</div>
+                  <div className="text-2xl font-bold text-slate-900 font-display">100%</div>
+                  <div className="text-sm text-slate-500">Data-Driven</div>
                 </div>
               </div>
             </div>
@@ -62,12 +62,12 @@ const About = () => {
             
             <p className="text-lg text-slate-600 mb-6 leading-relaxed">
               ANCARTA TECHNOLOGIES is a leading software consulting company delivering enterprise-grade solutions. 
-              We specialize in digital transformation, custom software development, and cloud-native systems.
+              We specialize in digital transformation, custom software development, and data-driven business intelligence.
             </p>
             
             <p className="text-slate-500 mb-8 leading-relaxed">
               With over two decades of experience, we've helped governments and enterprises worldwide 
-              build secure, scalable, and innovative technology solutions that drive real business results.
+              build secure, scalable, and innovative technology solutions powered by analytics and insights.
             </p>
 
             {/* Expertise List */}

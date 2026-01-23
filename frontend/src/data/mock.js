@@ -102,7 +102,9 @@ export const images = {
   // Professional consultant with laptop
   consultant: "https://images.unsplash.com/photo-1657727534685-36b09f84e193?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwzfHxzb2Z0d2FyZSUyMGNvbnN1bHRpbmd8ZW58MHx8fHwxNzY5MTkwODExfDA&ixlib=rb-4.1.0&q=85",
   // Team meeting collaboration
-  team: "https://images.pexels.com/photos/5439481/pexels-photo-5439481.jpeg",
+  team: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwyfHxhbmFseXRpY3MlMjBkYXNoYm9hcmR8ZW58MHx8fHwxNzY5MTMwMTg1fDA&ixlib=rb-4.1.0&q=85",
+  // Business data analysis graphs
+  dataAnalysis: "https://images.unsplash.com/photo-1666875753105-c63a6f3bdc86?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwxfHxhbmFseXRpY3MlMjBkYXNoYm9hcmR8ZW58MHx8fHwxNzY5MTMwMTg1fDA&ixlib=rb-4.1.0&q=85",
   // Professional developers working
   developers: "https://images.pexels.com/photos/1181396/pexels-photo-1181396.jpeg",
   // Mobile app development
